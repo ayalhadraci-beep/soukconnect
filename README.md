@@ -1,19 +1,17 @@
 # SoukConnect
 
 Plateforme SaaS de vente en ligne pour les coopératives d'artisans marocains.
+
 Projet fil rouge du module M114 · Développement web et génie logiciel (INNIA, Settat).
 
-## Binôme
+## Informations sur le projet
 
-| Nom | Compte GitHub | Rôle au TP1 |
-|---|---|---|
-| Prénom NOM | @compte1 | pilote |
-| Prénom NOM | @compte2 | copilote |
+Projet individuel réalisé dans le cadre du TP1.
 
 ## Installer le projet
 
 ```bash
-git clone https://github.com/<compte>/soukconnect.git
+git clone https://github.com/ayalhadraci-beep/soukconnect.git
 cd soukconnect
 python -m venv .venv
 # Windows (PowerShell) : .venv\Scripts\Activate.ps1
@@ -29,7 +27,7 @@ python -m pytest
 
 ## Structure du dépôt
 
-```
+```text
 soukconnect/   code de l'application (paquet Python)
 tests/         tests automatisés (pytest)
 web/           pages web (ateliers A1 à A3, interface du TP8)

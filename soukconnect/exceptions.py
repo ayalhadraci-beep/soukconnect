@@ -8,6 +8,9 @@ plutôt qu'une erreur technique générique (ValueError).
 class ErreurSoukConnect(Exception):
     """Racine de toutes les erreurs métier du projet."""
 
+class PaiementRefuse(ErreurSoukConnect):
+    """Le paiement a été refusé."""
+    pass
 
 class StockInsuffisant(ErreurSoukConnect):
     """La quantité demandée dépasse le stock disponible."""

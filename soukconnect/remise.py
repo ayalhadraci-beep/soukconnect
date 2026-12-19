@@ -29,4 +29,3 @@ class RemisePro:
 
     def appliquer(self, montant: Decimal) -> Decimal:
         return arrondir(montant * (1 - self.TAUX))
-    

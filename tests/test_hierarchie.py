@@ -80,4 +80,3 @@ def test_valeur_stock_polymorphe():
     for produit in produits:
         cooperative.publier(produit)
     assert cooperative.valeur_stock() == Decimal("1100")  # seul le tajine est en stock
-    

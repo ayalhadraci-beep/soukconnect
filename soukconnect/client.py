@@ -3,7 +3,6 @@
 
 import re
 
-
 MOTIF_EMAIL = re.compile(r"^[^@\s]+@[^@\s]+\.[a-z]{2,}$", re.IGNORECASE)
 
 

@@ -5,10 +5,13 @@ from __future__ import annotations
 import re
 from abc import ABC, abstractmethod
 from decimal import Decimal
+from typing import TYPE_CHECKING
 
-from soukconnect.cooperative import Cooperative
 from soukconnect.exceptions import QuantiteInvalide, StockInsuffisant
 from soukconnect.outils import arrondir
+
+if TYPE_CHECKING:
+    from soukconnect.cooperative import Cooperative
 
 MOTIF_SKU = re.compile(r"^[A-Z]{3}-[0-9]{2,4}$")  # ex. ARG-250, TAP-01
 DELAI_EXPEDITION_JOURS = 3  # préparation + transport, en jours
@@ -167,7 +170,7 @@ class ProduitEnStock(Produit):
             f"ProduitEnStock(sku={self.sku!r}, nom={self.nom!r}, "
             f"prix=Decimal('{self.prix}'), stock={self._stock})"
         )
-    
+
 class ProduitSurMesure(Produit):
     """Produit fabriqué après la commande."""
 
@@ -201,8 +204,8 @@ class ProduitSurMesure(Produit):
 
     def delai_livraison_jours(self) -> int:
         return self._delai_fabrication_jours + DELAI_EXPEDITION_JOURS
-    
-    
+
+
 class ProduitNumerique(Produit):
     """Produit numérique, comme un atelier en ligne."""
 

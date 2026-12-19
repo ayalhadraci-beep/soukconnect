@@ -11,7 +11,6 @@ from decimal import Decimal
 from typing import Protocol
 
 from soukconnect.exceptions import PaiementRefuse
-from soukconnect.outils import formater_prix
 
 
 @dataclass(frozen=True)

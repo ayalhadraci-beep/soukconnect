@@ -1,0 +1,244 @@
+
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>SoukConnect — Artisanat marocain</title>
+    <link rel="stylesheet" href="/style.css">
+    <script src="/app.js" defer></script>
+</head>
+<body>
+
+<header class="header">
+    <div class="container navigation">
+        <a class="logo" href="/">Souk<span>Connect</span></a>
+
+        <nav>
+            <a href="#catalogue">Catalogue</a>
+            <a href="#panier">Panier</a>
+            <a href="#assistant">Assistant IA</a>
+            <a href="/docs" target="_blank" rel="noopener">API</a>
+        </nav>
+
+        <a href="#panier" class="cart-badge">
+            Panier (<span id="cart-count">0</span>)
+        </a>
+    </div>
+</header>
+
+<section class="hero">
+    <div class="container">
+        <span class="eyebrow">AUTHENTICITÉ · SAVOIR-FAIRE · MAROC</span>
+        <h1>Le Maroc artisanal,<br>à portée de clic.</h1>
+        <p>
+            Découvrez les produits authentiques des coopératives
+            marocaines et soutenez leur savoir-faire local.
+        </p>
+        <a href="#catalogue" class="btn primary">
+            Découvrir les produits
+        </a>
+    </div>
+</section>
+
+<div class="container benefits">
+    <div>
+        <strong>Coopératives locales</strong>
+        <span>Un savoir-faire authentique</span>
+    </div>
+    <div>
+        <strong>Paiement simulé</strong>
+        <span>Plusieurs moyens disponibles</span>
+    </div>
+    <div>
+        <strong>Assistant intelligent</strong>
+        <span>Des réponses avec leurs sources</span>
+    </div>
+</div>
+
+<main class="container">
+
+    <div id="notification" role="status" hidden></div>
+
+    <section id="catalogue" class="section">
+        <div class="section-heading">
+            <span class="eyebrow">NOTRE SÉLECTION</span>
+            <h2>Catalogue des produits</h2>
+            <p>Explorez les créations de nos coopératives partenaires.</p>
+        </div>
+
+        <form id="filter-form" class="filters">
+            <label>
+                Rechercher
+                <input id="search" type="search"
+                       placeholder="Argan, tapis, poterie...">
+            </label>
+
+            <label>
+                Catégorie
+                <select id="category">
+                    <option value="">Toutes les catégories</option>
+                </select>
+            </label>
+
+            <label>
+                Prix minimum (DH)
+                <input id="price-min" type="number"
+                       min="0" step="0.01" placeholder="0">
+            </label>
+
+            <label>
+                Prix maximum (DH)
+                <input id="price-max" type="number"
+                       min="0" step="0.01" placeholder="300">
+            </label>
+
+            <button type="submit" class="btn primary">
+                Rechercher
+            </button>
+
+            <button type="reset" class="btn secondary">
+                Réinitialiser
+            </button>
+        </form>
+
+        <p id="product-count" class="muted"></p>
+
+        <div id="products" class="products-grid">
+            <p>Chargement du catalogue...</p>
+        </div>
+    </section>
+
+    <section id="panier" class="section">
+        <div class="section-heading">
+            <span class="eyebrow">VOS ACHATS</span>
+            <h2>Mon panier</h2>
+        </div>
+
+        <div class="checkout-grid">
+            <div class="panel">
+                <div id="cart-items">
+                    <p>Votre panier est vide.</p>
+                </div>
+
+                <div class="cart-total">
+                    <strong>Sous-total</strong>
+                    <strong id="cart-total">0,00 DH</strong>
+                </div>
+            </div>
+
+            <div class="panel">
+                <h3>Finaliser la commande</h3>
+
+                <p class="demo-note">
+                    Environnement de démonstration.
+                    Aucun paiement réel n'est effectué.
+                </p>
+
+                <form id="checkout-form">
+                    <label>
+                        Moyen de paiement
+                        <select id="payment-method">
+                            <option value="carte">Carte bancaire</option>
+                            <option value="virement">Virement bancaire</option>
+                            <option value="livraison">Paiement à la livraison</option>
+                            <option value="mobile">Paiement mobile</option>
+                        </select>
+                    </label>
+
+                    <div id="card-fields">
+                        <label>
+                            Numéro de carte de test
+                            <input id="card-number" type="text"
+                                   value="4111111111111111"
+                                   readonly>
+                        </label>
+                        <small>Carte fictive réservée aux tests.</small>
+                    </div>
+
+                    <div id="mobile-fields" hidden>
+                        <label>
+                            Téléphone fictif de test
+                            <input id="phone" type="tel"
+                                   value="0612345678" readonly>
+                        </label>
+                    </div>
+
+                    <button id="checkout-button"
+                            type="submit" class="btn primary full">
+                        Valider la commande
+                    </button>
+                </form>
+
+                <div id="order-result" hidden></div>
+            </div>
+        </div>
+    </section>
+
+    <section id="assistant" class="section">
+        <div class="section-heading">
+            <span class="eyebrow">ASSISTANT CLIENT</span>
+            <h2>Comment pouvons-nous vous aider ?</h2>
+            <p>
+                Posez une question sur les paiements,
+                les livraisons, les retours ou les coopératives.
+            </p>
+        </div>
+
+        <div class="assistant-panel">
+            <div class="assistant-header">
+                <div class="assistant-avatar">IA</div>
+                <div>
+                    <strong>Assistant SoukConnect</strong>
+                    <p>Recherche documentaire — RAG</p>
+                </div>
+            </div>
+
+            <div id="messages" class="messages" aria-live="polite">
+                <div class="message bot">
+                    Bonjour ! Comment puis-je vous aider aujourd'hui ?
+                </div>
+            </div>
+
+            <div class="suggestions">
+                <button type="button" class="suggestion">
+                    Puis-je payer en espèces ?
+                </button>
+                <button type="button" class="suggestion">
+                    Puis-je retourner un tapis sur mesure ?
+                </button>
+                <button type="button" class="suggestion">
+                    Quels sont les délais de livraison ?
+                </button>
+            </div>
+
+            <form id="assistant-form" class="assistant-form">
+                <input id="question" type="text"
+                       maxlength="300" required
+                       aria-label="Votre question"
+                       placeholder="Écrivez votre question...">
+
+                <button type="submit" class="btn primary">
+                    Envoyer
+                </button>
+            </form>
+        </div>
+    </section>
+
+</main>
+
+<footer>
+    <div class="container footer-content">
+        <div>
+            <strong>SoukConnect</strong>
+            <p>Valoriser l'artisanat marocain.</p>
+        </div>
+        <div>
+            <p>Projet pédagogique — INNIA</p>
+            <p>Module M114 · TP8 · Version 1.0.0</p>
+        </div>
+    </div>
+</footer>
+
+</body>
+</html>

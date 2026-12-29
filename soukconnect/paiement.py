@@ -1,4 +1,3 @@
-
 """Les moyens de paiement : un contrat commun, plusieurs implémentations."""
 
 from __future__ import annotations

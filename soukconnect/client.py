@@ -1,4 +1,3 @@
-
 """Le client de SoukConnect."""
 
 import re

@@ -51,3 +51,20 @@ des tâches réalisées, des tâches restantes et des blocages.
 
 La revue finale, la rétrospective et le nombre de fusions
 sur main seront consignés à la fin du sprint.
+
+## Indicateur DORA — Fréquence d'intégration
+
+Deux fusions de user stories sur main sont confirmées :
+
+- PR #9 : US-33 — Recherche par mots-clés.
+- PR #10 : US-34 — Liste de favoris.
+
+## Validation finale
+
+- 174 tests réussis en 0,67 seconde.
+- Couverture globale : 91,57 %.
+- Seuil minimal de 80 % atteint.
+- Ruff : aucune erreur.
+- 50 fichiers correctement formatés.
+- Conflits de fusion résolus.
+- Deux user stories intégrées dans main.

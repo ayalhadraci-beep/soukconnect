@@ -20,11 +20,11 @@ def formater_prix(montant: Decimal) -> str:
 
 
 def sans_accents(texte: str) -> str:
-    """Supprime les accents d'un texte."""
+    """« Théière en cuivre » → « Theiere en cuivre » : comparer sans les accents."""
     decompose = unicodedata.normalize("NFD", texte)
     return "".join(c for c in decompose if unicodedata.category(c) != "Mn")
 
 
 def mots_normalises(texte: str) -> list[str]:
-    """Renvoie les mots en minuscules et sans accents."""
+    """« L'Huile d'Argan » → ['l', 'huile', 'd', 'argan'] : minuscules, sans accents."""
     return re.findall(r"[a-z0-9]+", sans_accents(texte).lower())

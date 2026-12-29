@@ -1,37 +1,73 @@
 # Revue de code — TP7 SoukConnect
 
-## Organisation
+## 1. Organisation
 
-Le TP7 est réalisé individuellement.
-La revue de code repose sur une auto-évaluation
-et une analyse complémentaire par intelligence artificielle.
+Le TP7 est réalisé individuellement avec une assistance
+par intelligence artificielle.
 
-## Grille de revue
+La revue porte sur les deux user stories développées :
+US-33 (recherche) et US-34 (favoris).
 
-- [ ] Lisibilité : noms explicites et code compréhensible.
-- [ ] Correction : respect des règles métier.
-- [ ] Conception : séparation des responsabilités.
-- [ ] Sécurité : absence de données sensibles dans le code.
-- [ ] Tests : validation des scénarios et des cas limites.
-- [ ] Qualité : respect des conventions Ruff.
+## 2. Revue de l'US-33
 
-## Méthode de revue
+### Points positifs
 
-Le code de chaque user story sera analysé avant sa fusion
-dans la branche main.
+- Utilisation d'un index inversé.
+- Normalisation des accents et des majuscules.
+- Utilisation des ensembles pour éviter les doublons.
+- Recherche multi-mots par intersection.
+- Dix tests spécifiques réussis.
 
-Les remarques seront traitées par ordre de priorité.
-Les tests seront relancés après chaque correction.
+### Points d'amélioration
 
-## Revue par intelligence artificielle
+- Ajouter des tests pour la suppression d'un produit.
+- Tester la mise à jour d'un produit déjà indexé.
+- Vérifier l'intégration avec la classe Catalogue.
 
-L'analyse portera sur la lisibilité, les cas limites,
-la conception, la sécurité et les tests.
+## 3. Revue de l'US-34
 
-## Conclusion
+### Points positifs
 
-La validation finale reposera sur les résultats des tests,
-les vérifications Ruff et la chaîne GitHub Actions.
+- Utilisation d'un dictionnaire sans doublons.
+- Respect de la limite de 50 produits.
+- Conservation de l'ordre d'insertion.
+- Protection de la liste interne.
+- Douze tests spécifiques réussis.
 
-La revue croisée humaine ne sera pas réalisée,
-car le projet est effectué individuellement.
+### Points d'amélioration
+
+- Vérifier la validité des SKU ajoutés.
+- Envisager une exception métier spécifique.
+- Vérifier l'intégration avec la classe Client.
+
+## 4. Résultats des vérifications
+
+| Indicateur | Résultat |
+|---|---|
+| Tests globaux | 174 réussis |
+| Couverture globale | 91,57 % |
+| Couverture US-33 | 83 % |
+| Couverture US-34 | 100 % |
+| Seuil minimal | 80 % atteint |
+
+## 5. Corrections réalisées
+
+- Correction des erreurs d'importation.
+- Ajout des fonctions de normalisation.
+- Résolution des conflits de fusion.
+- Correction de l'erreur Ruff W292.
+
+## 6. Conclusion
+
+Les deux modules passent les tests proposés.
+Les améliorations identifiées pourront être traitées
+dans une prochaine itération.
+
+La revue croisée humaine et l'analyse SonarQube Cloud
+n'ont pas été réalisées.
+
+La revue de l'US-33 est rétrospective, car sa pull request
+a été fusionnée avant la revue finale.
+
+Les critères d'acceptation originaux de l'enseignant
+restent à comparer aux tests proposés par l'IA.

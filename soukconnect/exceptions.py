@@ -5,12 +5,15 @@ plutôt qu'une erreur technique générique (ValueError).
 """
 
 
-class ErreurSoukConnect(Exception):
+class ErreurSoukConnect(Exception):  # noqa: N818
     """Racine de toutes les erreurs métier du projet."""
+
 
 class PaiementRefuse(ErreurSoukConnect):
     """Le paiement a été refusé."""
+
     pass
+
 
 class StockInsuffisant(ErreurSoukConnect):
     """La quantité demandée dépasse le stock disponible."""
@@ -34,3 +37,7 @@ class PanierVide(ErreurSoukConnect):
 
 class TransitionInterdite(ErreurSoukConnect):
     """Le statut actuel de la commande n'autorise pas cette action."""
+
+
+class CodePromoInvalide(ErreurSoukConnect):
+    """Le code promotionnel ne peut pas être appliqué."""

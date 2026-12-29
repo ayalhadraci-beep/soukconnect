@@ -1,4 +1,3 @@
-
 """L'arbre des catégories du catalogue (pattern Composite)."""
 
 from __future__ import annotations
@@ -55,9 +54,7 @@ class Categorie:
 
     def nombre_produits(self) -> int:
         """Produits de la catégorie et de toutes ses sous-catégories."""
-        return len(self._produits) + sum(
-            enfant.nombre_produits() for enfant in self._enfants
-        )
+        return len(self._produits) + sum(enfant.nombre_produits() for enfant in self._enfants)
 
     # --- Remonter vers la racine ---
 
@@ -121,9 +118,7 @@ class Categorie:
         if not self._enfants:
             return 0
 
-        return 1 + max(
-            enfant.hauteur() for enfant in self._enfants
-        )
+        return 1 + max(enfant.hauteur() for enfant in self._enfants)
 
     def parcours_largeur(self) -> list[str]:
         """Parcours niveau par niveau avec une file deque."""

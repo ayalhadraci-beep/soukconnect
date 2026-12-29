@@ -1,4 +1,3 @@
-
 """La commande : un panier validé, avec son cycle de vie."""
 
 from __future__ import annotations
@@ -147,10 +146,7 @@ class Commande:
         return self._remise.appliquer(brut)
 
     def poids_kg(self) -> Decimal:
-        poids = (
-            ligne.produit.poids_kg * ligne.quantite
-            for ligne in self._lignes
-        )
+        poids = (ligne.produit.poids_kg * ligne.quantite for ligne in self._lignes)
         return sum(poids, Decimal("0"))
 
     def frais_livraison(self) -> Decimal:
@@ -167,10 +163,7 @@ class Commande:
 
     def delai_livraison_jours(self) -> int:
         """Délai du produit le plus long à obtenir."""
-        return max(
-            ligne.produit.delai_livraison_jours()
-            for ligne in self._lignes
-        )
+        return max(ligne.produit.delai_livraison_jours() for ligne in self._lignes)
 
     # --- Cycle de vie ---
 
@@ -186,9 +179,7 @@ class Commande:
         self._statut = nouveau
         self._historique.append(nouveau)
 
-    def payer(
-        self, moyen: MoyenPaiement | None = None
-    ) -> RecuPaiement:
+    def payer(self, moyen: MoyenPaiement | None = None) -> RecuPaiement:
         """Paie la commande avec le moyen choisi."""
 
         self._verifier_transition(StatutCommande.PAYEE)
@@ -217,7 +208,4 @@ class Commande:
             ligne.produit.liberer(ligne.quantite)
 
     def __repr__(self) -> str:
-        return (
-            f"Commande({self._numero}, "
-            f"statut={self._statut.name}, total={self.total()})"
-        )
+        return f"Commande({self._numero}, statut={self._statut.name}, total={self.total()})"

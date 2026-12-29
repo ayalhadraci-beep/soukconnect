@@ -171,6 +171,7 @@ class ProduitEnStock(Produit):
             f"prix=Decimal('{self.prix}'), stock={self._stock})"
         )
 
+
 class ProduitSurMesure(Produit):
     """Produit fabriqué après la commande."""
 

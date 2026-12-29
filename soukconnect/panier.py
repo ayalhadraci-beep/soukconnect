@@ -1,4 +1,3 @@
-
 """Le panier : ce que le client s'apprête à commander."""
 
 from __future__ import annotations
@@ -56,9 +55,7 @@ class Panier:
 
         produit.verifier_disponibilite(nouvelle_quantite)
 
-        self._lignes[produit.sku] = LignePanier(
-            produit, nouvelle_quantite
-        )
+        self._lignes[produit.sku] = LignePanier(produit, nouvelle_quantite)
 
     def retirer(self, produit: ProduitEnStock, quantite: int | None = None) -> None:
         if produit.sku not in self._lignes:
@@ -75,9 +72,7 @@ class Panier:
         if quantite >= quantite_actuelle:
             del self._lignes[produit.sku]
         else:
-            self._lignes[produit.sku] = LignePanier(
-                produit, quantite_actuelle - quantite
-            )
+            self._lignes[produit.sku] = LignePanier(produit, quantite_actuelle - quantite)
 
     def changer_quantite(self, produit: ProduitEnStock, quantite: int) -> None:
         if produit.sku not in self._lignes:

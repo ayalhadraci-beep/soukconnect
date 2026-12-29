@@ -1,0 +1,62 @@
+[
+    {
+        "question": "Puis-je payer en espèces ?",
+        "source": "paiement.md › Paiement à la livraison"
+    },
+    {
+        "question": "Mon numéro de carte est-il conservé ?",
+        "source": "paiement.md › Sécurité du paiement par carte"
+    },
+    {
+        "question": "Comment utiliser un code promo ?",
+        "source": "paiement.md › Codes promo"
+    },
+    {
+        "question": "Puis-je régler par virement bancaire ?",
+        "source": "paiement.md › Virement bancaire"
+    },
+    {
+        "question": "Quel téléphone utiliser pour le paiement mobile ?",
+        "source": "paiement.md › Paiement mobile"
+    },
+    {
+        "question": "Quels sont les délais de livraison ?",
+        "source": "livraison.md › Délais de livraison"
+    },
+    {
+        "question": "Comment calculer les frais de livraison ?",
+        "source": "livraison.md › Frais de livraison"
+    },
+    {
+        "question": "Quand sont disponibles les produits numériques ?",
+        "source": "livraison.md › Produits numériques"
+    },
+    {
+        "question": "Comment suivre le statut de ma commande ?",
+        "source": "livraison.md › Suivi de commande"
+    },
+    {
+        "question": "Puis-je retourner un tapis sur mesure ?",
+        "source": "retours.md › Produits sur mesure"
+    },
+    {
+        "question": "Puis-je annuler une commande déjà expédiée ?",
+        "source": "retours.md › Annulation de commande"
+    },
+    {
+        "question": "Quelle coopérative propose des huiles d'argan à Essaouira ?",
+        "source": "cooperatives.md › Coopérative Argan Mogador"
+    },
+    {
+        "question": "Où trouver des tajines en céramique ?",
+        "source": "cooperatives.md › Coopérative Fakhar Safi"
+    },
+        {
+        "question": "Quelle coopérative propose des babouches en cuir ?",
+        "source": "cooperatives.md › Coopérative Jeld Fès"
+    },
+    {
+        "question": "Comment joindre directement un artisan partenaire ?",
+        "source": "cooperatives.md › Contacter une coopérative"
+    }
+]
